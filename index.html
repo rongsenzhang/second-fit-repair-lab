@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fafaf7" />
+    <title>Second Fit — Circular repair decision lab</title>
+    <meta
+      name="description"
+      content="Explore when a reclaimed vehicle part makes sense. Compare supply, time, cost and carbon in an independent research demonstration with synthetic data."
+    />
+    <meta
+      property="og:title"
+      content="Second Fit — Circular repair decision lab"
+    />
+    <meta
+      property="og:description"
+      content="Try a repair case, compare sourcing decisions and take the evidence into a monthly pilot review."
+    />
+    <meta
+      property="og:image"
+      content="https://rongsenzhang.github.io/second-fit-repair-lab/assets/reclaimed-door.jpg"
+    />
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="assets/fonts/dm-sans.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="site.css" />
+    <script type="module" src="landing.js"></script>
+  </head>
+  <body class="landing-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="header-wrap">
+        <a class="brand" href="index.html" aria-label="Second Fit home"
+          ><span class="brand-mark" aria-hidden="true"></span>Second Fit<span
+            class="brand-period"
+            >.</span
+          ></a
+        >
+        <nav class="site-nav" aria-label="Main">
+          <a href="workspace.html">Workspace</a
+          ><a href="evidence.html">Evidence</a
+          ><a
+            class="repo-link"
+            href="https://github.com/rongsenzhang/second-fit-repair-lab"
+            >GitHub</a
+          >
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero home-width" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="kicker">
+            <span class="kicker-rule"></span>Circular repair decision lab
+          </p>
+          <h1 id="hero-title">
+            Which parts <br />deserve a<br /><em>second life?</em>
+          </h1>
+          <p class="hero-deck">
+            Put a reclaimed vehicle part up against a new one. Weigh the
+            evidence on fit, lead time, cost and carbon before a repair team
+            commits.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="workspace.html#cases"
+              >Explore a repair case</a
+            ><a
+              class="text-link"
+              href="workspace.html?case=C-1043&amp;prepMultiplier=3&amp;manufacturingMultiplier=0.5#cases"
+              >See a carbon reversal</a
+            >
+          </div>
+        </div>
+        <figure class="hero-figure">
+          <div class="asset-frame">
+            <img
+              src="assets/reclaimed-door.jpg"
+              srcset="
+                assets/reclaimed-door-small.jpg  620w,
+                assets/reclaimed-door.jpg       1250w
+              "
+              sizes="(max-width: 760px) 94vw, 52vw"
+              alt="A reclaimed-style yellow car door, isolated against a cobalt blue studio background"
+              width="1250"
+              height="833"
+              fetchpriority="high"
+            />
+          </div>
+          <figcaption>
+            <span>Exterior door assembly</span
+            ><span>Illustrative rendering</span>
+          </figcaption>
+        </figure>
+      </section>
+      <section class="data-strip" aria-label="About the demonstration dataset">
+        <div class="home-width data-inner">
+          <div class="data-head">
+            <span class="kicker-rule"></span><strong>Inside the dataset</strong
+            ><span>Synthetic research sample</span>
+          </div>
+          <dl>
+            <div>
+              <dt>Repair cases</dt>
+              <dd id="count-cases">—</dd>
+            </div>
+            <div>
+              <dt>Donor offers</dt>
+              <dd id="count-offers">—</dd>
+            </div>
+            <div>
+              <dt>Historical records</dt>
+              <dd id="count-history">—</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+      <section
+        class="lab-section home-width"
+        id="lab"
+        aria-labelledby="lab-title"
+      >
+        <div class="section-heading">
+          <div>
+            <p class="kicker"><span class="kicker-rule"></span>The workspace</p>
+            <h2 id="lab-title">
+              From repair case<br />to <em>pilot review.</em>
+            </h2>
+          </div>
+          <p>
+            Follow one part through the decision, then step back to see what a
+            repair network could test next.
+          </p>
+        </div>
+        <div class="journeys">
+          <a class="journey" href="workspace.html#cases"
+            ><div class="journey-image journey-case" aria-hidden="true">
+              <div class="sample-layer back"></div>
+              <div class="sample-layer front"><b></b><i></i><i></i></div>
+            </div>
+            <div class="journey-copy">
+              <h3>Compare a repair case</h3>
+              <p>
+                Inspect the donor offer, check eligibility and change the
+                assumptions behind the comparison.
+              </p>
+              <span>Open case desk</span>
+            </div></a
+          >
+          <a class="journey" href="workspace.html#portfolio"
+            ><div class="journey-image journey-network" aria-hidden="true">
+              <div class="mini-bars"><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="journey-copy">
+              <h3>Find a pilot opportunity</h3>
+              <p>
+                Compare demand with available supply. See where inspections,
+                stock or delivery deadlines restrict reuse.
+              </p>
+              <span>Explore portfolio</span>
+            </div></a
+          >
+          <a class="journey" href="workspace.html#workshop"
+            ><div class="journey-image journey-review" aria-hidden="true">
+              <div class="mini-note"><i></i><i></i><i></i></div>
+            </div>
+            <div class="journey-copy">
+              <h3>Run a monthly review</h3>
+              <p>
+                Practise a decision, assign a next action and download a
+                briefing to discuss with the team.
+              </p>
+              <span>Enter workshop</span>
+            </div></a
+          >
+        </div>
+      </section>
+      <section class="research-band">
+        <div class="home-width research-inner">
+          <div>
+            <p class="kicker">
+              <span class="kicker-rule"></span>Research notes
+            </p>
+            <h2>What informs<br />the <em>decision?</em></h2>
+          </div>
+          <div>
+            <p>
+              Read the public evidence on UK crash repair, the academic project
+              and existing sourcing tools. Trace each job duty to a feature and
+              inspect the assumptions behind the models.
+            </p>
+            <a class="button light" href="evidence.html">Read the evidence</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div>
+          <a class="brand" href="index.html"
+            ><span class="brand-mark" aria-hidden="true"></span>Second Fit<span
+              class="brand-period"
+              >.</span
+            ></a
+          >
+          <p>Independent application project by Rongsen Zhang.</p>
+        </div>
+        <p>
+          Version 1.0 · Synthetic data<br /><a
+            href="https://github.com/rongsenzhang/second-fit-repair-lab"
+            >Source on GitHub</a
+          >
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

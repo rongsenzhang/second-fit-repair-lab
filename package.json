@@ -1,0 +1,15 @@
+{
+  "name": "second-fit-repair-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Independent circular repair decision lab",
+  "scripts": {
+    "test": "node --test tests/model.test.mjs",
+    "test:browser": "node tests/browser-smoke.mjs",
+    "export:data": "node scripts/export-data.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

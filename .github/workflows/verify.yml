@@ -1,0 +1,27 @@
+name: Verify release
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Check the published data snapshots
+        run: |
+          npm run export:data
+          git diff --exit-code -- data/
+      - run: npx playwright install --with-deps chromium
+      - name: Exercise the reviewer journeys
+        run: |
+          python3 -m http.server 48214 --bind 127.0.0.1 > /tmp/second-fit-http.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid"' EXIT
+          curl --retry 8 --retry-connrefused --retry-delay 1 --fail http://127.0.0.1:48214/ --output /dev/null
+          npm run test:browser

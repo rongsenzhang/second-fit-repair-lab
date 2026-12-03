@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f6f6ef" />
+    <meta
+      name="description"
+      content="Explore a synthetic UK vehicle repair queue, compare reclaimed parts and record a workshop action."
+    />
+    <title>Decision workspace · Second Fit</title>
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="workspace.css" />
+    <script type="module" src="workspace.js"></script>
+  </head>
+  <body class="workspace-page">
+    <a class="skip-link" href="#workspace-main">Skip to workspace</a>
+    <header class="site-header">
+      <div class="header-wrap">
+        <a class="brand" href="index.html"
+          ><span class="brand-mark" aria-hidden="true"></span>Second Fit<span
+            class="brand-period"
+            >.</span
+          ></a
+        >
+        <nav class="site-nav" aria-label="Main">
+          <a href="workspace.html" aria-current="page">Workspace</a
+          ><a href="evidence.html">Evidence</a
+          ><a
+            class="repo-link"
+            href="https://github.com/rongsenzhang/second-fit-repair-lab"
+            >GitHub</a
+          >
+        </nav>
+      </div>
+    </header>
+    <main class="workspace-main" id="workspace-main">
+      <header class="work-intro">
+        <p class="eyebrow">Decision workspace / Synthetic operations</p>
+        <h1>Repair decisions<span class="brand-period">.</span></h1>
+        <p class="lede">
+          Compare a reclaimed part with buying new, then see which choices hold
+          up across the repair queue.
+        </p>
+      </header>
+      <nav class="work-tabs" aria-label="Workspace views">
+        <a href="#cases" data-view="cases">Case explorer</a
+        ><a href="#portfolio" data-view="portfolio">Portfolio</a
+        ><a href="#workshop" data-view="workshop">Workshop</a>
+      </nav>
+      <noscript
+        ><p>
+          Enable JavaScript to run the decision model in your browser. The
+          <a href="evidence.html">evidence and methods</a> page is also
+          available.
+        </p></noscript
+      >
+      <details class="work-card scenario-panel" id="scenario-panel" hidden>
+        <summary>
+          <span
+            ><span class="eyebrow">Scenario controls</span
+            ><strong id="scenario-name">Reference assumptions</strong></span
+          ><span class="scenario-edit">Adjust assumptions</span>
+        </summary>
+        <div class="scenario-body">
+          <p>
+            Apply the same assumptions to individual cases and the portfolio.
+            The earlier of the case deadline and the selected lead-time limit
+            applies.
+          </p>
+          <form id="scenario-form">
+            <div class="control-grid scenario-controls">
+              <label class="work-field"
+                >Extra transport (km)<input
+                  type="number"
+                  name="extraKm"
+                  min="0"
+                  max="2000"
+                  step="1"
+                  required
+                /><small
+                  >Added to donor route; quoted ETA held fixed</small
+                ></label
+              >
+              <label class="work-field"
+                >Preparation intensity (×)<input
+                  type="number"
+                  name="prepMultiplier"
+                  min="0.25"
+                  max="8"
+                  step="0.05"
+                  required
+                /><small>Relative to reference preparation</small></label
+              >
+              <label class="work-field"
+                >Maximum lead time (days)<input
+                  type="number"
+                  name="maxDays"
+                  min="0"
+                  max="30"
+                  step="1"
+                  required
+                /><small>Upper limit for all jobs</small></label
+              >
+              <label class="work-field"
+                >New-part manufacturing (×)<input
+                  type="number"
+                  name="manufacturingMultiplier"
+                  min="0.25"
+                  max="2"
+                  step="0.05"
+                  required
+                /><small>Relative to reference emissions</small></label
+              >
+            </div>
+            <div class="work-actions">
+              <button type="submit" class="button">Apply assumptions</button
+              ><button
+                type="button"
+                class="button secondary"
+                data-preset="transport"
+              >
+                Test longer transport</button
+              ><button
+                type="button"
+                class="button secondary"
+                data-preset="intensive"
+              >
+                Test intensive preparation</button
+              ><button
+                type="button"
+                class="button secondary"
+                data-preset="reference"
+              >
+                Restore reference
+              </button>
+            </div>
+          </form>
+        </div>
+      </details>
+      <section
+        id="cases"
+        class="work-panel"
+        aria-labelledby="cases-title"
+        hidden
+      >
+        <div class="workspace-layout">
+          <aside class="case-rail work-card">
+            <div class="work-card-head">
+              <p class="eyebrow">Case explorer</p>
+              <h2 id="cases-title">Repair queue</h2>
+            </div>
+            <label class="work-field case-filter"
+              >Show cases<select id="case-filter">
+                <option value="all">All outcomes</option>
+                <option value="eligible">Eligible</option>
+                <option value="review">Review</option>
+                <option value="excluded">Excluded</option>
+                <option value="no-stock">No stock</option>
+              </select></label
+            >
+            <label class="work-field quick-case"
+              >Selected case<select id="quick-case"></select
+            ></label>
+            <div
+              id="case-list"
+              class="case-list"
+              aria-label="Repair cases"
+            ></div>
+          </aside>
+          <div class="case-detail" id="case-detail"></div>
+        </div>
+      </section>
+      <section
+        id="portfolio"
+        class="work-panel"
+        aria-labelledby="portfolio-title"
+        hidden
+      >
+        <div id="portfolio-content"></div>
+      </section>
+      <section
+        id="workshop"
+        class="work-panel"
+        aria-labelledby="workshop-title"
+        hidden
+      >
+        <header class="work-section-head">
+          <p class="eyebrow">Workshop</p>
+          <h2 id="workshop-title">Monthly project review</h2>
+          <p>
+            Assign a follow-up to a case, practise an engineering decision and
+            take a review note into the next meeting.
+          </p>
+        </header>
+        <div class="portfolio-grid workshop-grid">
+          <section class="work-card">
+            <div class="work-card-head">
+              <p class="eyebrow">Implementation</p>
+              <h3>Record a case action</h3>
+            </div>
+            <form id="note-form">
+              <div class="control-grid">
+                <label class="work-field"
+                  >Repair case<select id="note-case" name="caseId"></select
+                ></label>
+                <label class="work-field"
+                  >Action owner<select name="owner" required>
+                    <option value="">Choose a team</option>
+                    <option>Repair operations</option>
+                    <option>Engineering</option>
+                    <option>Procurement</option>
+                    <option>Salvage supplier liaison</option>
+                    <option>Claims</option>
+                    <option>Sustainability</option>
+                  </select></label
+                >
+                <label class="work-field"
+                  >Decision<select name="decision" required>
+                    <option value="">Choose a decision</option>
+                    <option>Explore the reclaimed option</option>
+                    <option>Request missing evidence</option>
+                    <option>Review supply or timing</option>
+                    <option>Use the new-part baseline</option>
+                    <option>Escalate to engineering</option>
+                  </select></label
+                >
+                <label class="work-field"
+                  >Follow-up date <small>(optional)</small
+                  ><input type="date" name="due"
+                /></label>
+              </div>
+              <p class="work-notice" id="note-case-context"></p>
+              <label class="work-field"
+                >Follow-up action<textarea
+                  name="action"
+                  rows="3"
+                  maxlength="750"
+                  required
+                  placeholder="What should the owner do, and what evidence would close the action?"
+                ></textarea>
+              </label>
+              <div class="work-actions">
+                <button type="submit" class="button">
+                  Save workshop action
+                </button>
+              </div>
+              <p class="field-help" id="note-help">
+                Actions are stored in this browser. Use fictional case
+                information.
+              </p>
+            </form>
+          </section>
+          <section class="work-card" id="training-card">
+            <div class="work-card-head">
+              <p class="eyebrow">Team training</p>
+              <h3>Practise a decision</h3>
+            </div>
+            <div id="training-content"></div>
+          </section>
+        </div>
+        <section class="work-card">
+          <div class="work-card-head">
+            <p class="eyebrow">Project governance</p>
+            <h3>Review pack</h3>
+          </div>
+          <p>
+            Download the active assumptions, portfolio allocation, selected case
+            comparison, model checks and saved actions as a Markdown meeting
+            note.
+          </p>
+          <div class="work-actions">
+            <button id="download-review" class="button" type="button">
+              Download monthly review</button
+            ><a class="work-link" href="#portfolio">Inspect portfolio</a>
+          </div>
+          <div id="action-list"></div>
+        </section>
+      </section>
+      <div
+        id="workspace-status"
+        class="work-status"
+        aria-live="polite"
+        role="status"
+      ></div>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div>
+          <a class="brand" href="index.html"
+            ><span class="brand-mark" aria-hidden="true"></span>Second Fit<span
+              class="brand-period"
+              >.</span
+            ></a
+          >
+          <p>Independent application project by Rongsen Zhang.</p>
+        </div>
+        <p>
+          Version 1.0 · Synthetic data<br /><a
+            href="https://github.com/rongsenzhang/second-fit-repair-lab"
+            >Source on GitHub</a
+          >
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
