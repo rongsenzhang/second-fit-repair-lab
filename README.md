@@ -1,60 +1,38 @@
-# Second Fit
+# Second Fit · Evidence for circular motor repair
 
-[**Open the live decision lab**](https://rongsenzhang.github.io/second-fit-repair-lab/) · [Decision workspace](https://rongsenzhang.github.io/second-fit-repair-lab/workspace.html) · [Public research](https://rongsenzhang.github.io/second-fit-repair-lab/evidence.html)
+[**Open the public demo**](https://rongsenzhang.github.io/second-fit-repair-lab/) · [Carbon lab](https://rongsenzhang.github.io/second-fit-repair-lab/carbon.html) · [Repair case desk](https://rongsenzhang.github.io/second-fit-repair-lab/workspace.html) · [Pilot intake](https://rongsenzhang.github.io/second-fit-repair-lab/pilot.html)
 
-Second Fit is Rongsen Zhang’s independent application demonstration for the University of Birmingham and Aviva Knowledge Transfer Partnership in automotive repair sustainability. A reviewer can inspect a fictional repair request, compare donor offers with a new component, test a carbon or delivery assumption and prepare a monthly review. The site works in a phone or desktop browser without signing in.
+Second Fit is Rongsen Zhang’s independent application project for the University of Birmingham and Aviva Knowledge Transfer Partnership in automotive repair sustainability. Version 1.1 uses published evidence throughout its default screens. It combines documented operational cases, a UK administrative dataset, a published comparative carbon study and a government freight factor. A prospective partner can analyse its own anonymised event log locally.
 
-[![Second Fit desktop homepage with the case-entry controls and original door illustration](docs/preview-desktop.jpg)](https://rongsenzhang.github.io/second-fit-repair-lab/)
+[![Public carbon evidence and entry to the decision workspace](docs/preview-desktop.jpg)](https://rongsenzhang.github.io/second-fit-repair-lab/)
 
-[Mobile preview](docs/preview-mobile.jpg)
+## A short review
 
-## A three-minute walkthrough
+1. **Reproduce a carbon result.** For the same VW ID.3 front door, a UK study estimates 112.5 kg CO₂e using a European new part, 43.8 using a UK reclaimed part and 39.4 repairing the damaged part. Change the route or workshop electricity scenario. For the four-part job, inspect the published stage values and their rounding. [Carbon lab](https://rongsenzhang.github.io/second-fit-repair-lab/carbon.html) · [Original single-part figure](https://www.azt-automotive.com/_Resources/Persistent/824fbf239eeaccffb9ab6b9dee4c9b0c3e93303a/AZT_Summary%20VRA%20Study.pdf#page=12)
+2. **Inspect a sourcing outcome.** esure’s supplier describes dispatching a grade-A bonnet the day it was sourced. A separate Aviva claim documents a proposed repair using reclaimed parts and a later objection from the finance company. See what each source establishes and what would still require a repair or delivery record. [Dispatched bonnet](https://rongsenzhang.github.io/second-fit-repair-lab/workspace.html?case=esure-bonnet#cases) · [Proposed repair](https://rongsenzhang.github.io/second-fit-repair-lab/workspace.html?case=aviva-repair-authority#cases)
+3. **Choose the evidence for a pilot.** Inspect licensed-car counts for four DfT/DVLA model groups over 38 quarters and download the attributed extract. Fleet exposure gives context for selecting a cohort. Estimating actual repair demand requires the partner's requests and donor inventory. [Fleet portfolio](https://rongsenzhang.github.io/second-fit-repair-lab/workspace.html#portfolio) · [Data provenance](docs/field-evidence.md)
+4. **Take a finding into operations.** Use a documented case for training and a monthly review. Decide who should resolve an evidence gap. The blank pilot intake supports analysis of permissioned observations when a repair team has collected them. [Monthly workshop](https://rongsenzhang.github.io/second-fit-repair-lab/workspace.html#workshop) · [Pilot intake](https://rongsenzhang.github.io/second-fit-repair-lab/pilot.html)
 
-1. **Start at the repair desk.** In [C-1041](https://rongsenzhang.github.io/second-fit-repair-lab/workspace.html?case=C-1041#cases), compare the two eligible front wings with the cheaper unit missing a trace record. Open the qualification checks and the cost breakdown. The cheapest quote alone cannot establish eligibility.
-2. **Change one conclusion.** Open the [C-1043 reference](https://rongsenzhang.github.io/second-fit-repair-lab/workspace.html?case=C-1043#cases) and its [preparation stress case](https://rongsenzhang.github.io/second-fit-repair-lab/workspace.html?case=C-1043&prepMultiplier=3&manufacturingMultiplier=0.5#cases). The carbon difference changes from +2.71 to −4.20 kg CO₂e per part. The reclaimed option is still cheaper in the second comparison. Inspect the process stages to explain why.
-3. **Step back to the portfolio.** [Compare the queue](https://rongsenzhang.github.io/second-fit-repair-lab/workspace.html#portfolio). A single donor unit can be allocated only once. See the part-family priorities, first blocking reasons, simulated uptake patterns, demand forecast and two held-out model comparisons.
-4. **Take it into a meeting.** In the [workshop](https://rongsenzhang.github.io/second-fit-repair-lab/workspace.html?case=C-1044#workshop), choose an owner for the pending inspection, add an action and complete a training question. Download the Markdown review pack with the scenario, portfolio, selected case and actions. Actions stay in that browser.
+## Evidence register
 
-## What is measured
-
-The reference queue has 12 repair requests and 12 listed donor-unit records. Six unique units pass the allocation rules. If all six were fitted in this synthetic scenario, the totals against buying new would be 91.78 kg CO₂e less and £538.85 less, with 19.30 kg of component mass returned to use. Eligibility establishes feasibility within the exercise. A person can still choose the new route, particularly when the price or carbon comparison reverses.
-
-The separate 72-week history trains a weekly demand forecast and an eligible-offer uptake model. The last 20 weeks are reserved for validation. These scores describe the generator and its assumptions. A commercial deployment would require operational data, engineering release criteria and validation with the partner’s staff. Second Fit has no connection to Aviva’s claims or inventory systems.
-
-| Inspect | Contents |
+| What is displayed | Evidence and limits |
 | --- | --- |
-| [Technical route](docs/technical-route.md) | Research decisions, data flow, methods, implementation and release criteria |
-| [Research and duty map](docs/research.md) | Business journey, competitors, confirmed project roles and each workstream’s pilot requirements |
-| [Model card](model/README.md) | Functional unit, emissions factor, fictional inputs, allocation rules, fitting procedures, chronological evaluation and edge cases |
-| [Synthetic history (CSV)](data/synthetic-history.csv) | All 2,593 generated records, including events ineligible for an uptake label |
-| [Reference queue (CSV)](data/reference-queue.csv) | One row per repair at the reference settings, with unit allocation, reasons and signed comparisons |
-| [Release notes](docs/release-v1.0.md) | Features and validation scope for 1.0 |
+| Case outcomes | [Field records and primary sources](docs/field-evidence.md). An offer, a dispatch, a completed fit and a programme total are different observations. |
+| Carbon by route | [Inventory boundary, raw source locators, formulas and file hashes](docs/published-carbon.md). The published assessment models specified repairs. No Aviva order-level carbon result has been supplied. |
+| A consignment’s freight | [Auditable calculator](https://rongsenzhang.github.io/second-fit-repair-lab/carbon.html#freight). Enter packed mass and actual distance for an appropriate vehicle. The UK government supplies the activity factor. |
+| Portfolio exposure | [Licensed cars by quarter](data/uk-licensed-car-stock.csv), extracted under the Open Government Licence. Counts refer to licensed cars in the UK, not the number needing a part. |
+| Materials and waste | [National material flows](https://rongsenzhang.github.io/second-fit-repair-lab/evidence.html#material-flow) and [source notes](docs/material-flows.md). Compare two distinct UK end-of-life treatment rates for 2018 using the same reported mass denominator. |
+| Fit and adoption | [Pilot fields and methods](docs/pilot-fields.md). The page starts empty and reports results only from the user's supplied records, with coverage and modelling checks. |
+| Job responsibilities | [Research and role-to-deliverable map](docs/research.md) and [technical route](docs/technical-route.md). Organisational implementation and outcome validation would take place with the partner. |
 
-## Run and verify
+## Reproduce the site
 
-Serve this repository with any static HTTP server. The application needs no build, runtime dependency or external service.
+Serve the checkout over HTTP and open the local URL. The published site is buildless and requires no account, server credential or LLM.
 
 ```sh
 python3 -m http.server 48214 --bind 127.0.0.1
 ```
 
-Open `http://127.0.0.1:48214/`. Node 20 or later runs the numerical regression tests. Regenerate the downloadable data from the same functions used by the site.
+With Node 20 or newer, run `npm test`. To exercise the browser workflows, keep the server running, run `npm ci` and `npx playwright install chromium`, then `npm run test:browser`. Set `BASE_URL` to verify a deployed project subpath. Run `python3 scripts/check-carbon-sources.py` to verify the original publications and both government workbook rows. Use the [fleet extractor](scripts/extract-field-data.py) to reproduce the open-data CSV from the pinned government release.
 
-```sh
-node --test tests/model.test.mjs
-node scripts/export-data.mjs
-```
-
-For the browser regression, keep the server running in one terminal and run the following in a second terminal.
-
-```sh
-npm ci
-npx playwright install chromium
-npm run test:browser
-```
-
-Use `BASE_URL` to run the same browser checks against a project subpath or the deployed GitHub Pages site. The repository’s verification workflow also checks that the CSV snapshots match the model.
-
-## Credits
-
-The door is an original AI-generated illustration for this project. DM Sans and Instrument Serif are self-hosted with their SIL Open Font Licences in [assets/fonts](assets/fonts/). The [evidence page](https://rongsenzhang.github.io/second-fit-repair-lab/evidence.html) credits the public materials underlying the design. The application, fictional inputs and interpretations are independent of the named companies and academics.
+[Release 1.1](docs/release-v1.1.md) replaces the original synthetic demonstration. Historical screenshots, fixtures and scenario calculations from [version 1.0](https://github.com/rongsenzhang/second-fit-repair-lab/tree/v1.0.0) belong to that version. DM Sans and Instrument Serif are self-hosted under their [font licences](assets/fonts/).

@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Analyse your own de-identified repair opportunities locally. Measure offered and fitted parts, check outcomes and test forecasts on dated observations."
+    />
+    <title>Repair pilot intake · Second Fit</title>
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="carbon.css" />
+    <script type="module" src="pilot.js"></script>
+    <style>
+      #pilot-file {
+        display: block;
+        max-width: 100%;
+        margin-block: 0.6rem 1rem;
+      }
+      #pilot-status {
+        min-height: 1.6em;
+        color: var(--muted);
+        overflow-wrap: anywhere;
+      }
+      #pilot-status[data-error="true"] {
+        color: #912c29;
+      }
+      #pilot-import-controls {
+        margin-block: 1.1rem;
+      }
+      #clear-pilot:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      #pilot-results {
+        margin-top: 1.25rem;
+      }
+      #pilot-results h3,
+      #models h3 {
+        margin-block: 1.3rem 0.4rem;
+        font-size: 1.2rem;
+      }
+      .pilot-summary {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+        gap: 0.7rem;
+      }
+      .pilot-summary > div {
+        background: var(--mist);
+        border-radius: 10px;
+        padding: 0.75rem 0.9rem;
+      }
+      .pilot-summary dt {
+        font-size: 0.92rem;
+        color: var(--muted);
+      }
+      .pilot-summary dd {
+        font-size: 1.13rem;
+        font-weight: 650;
+        margin: 0;
+      }
+      #pilot-breakdown th:first-child {
+        overflow-wrap: anywhere;
+      }
+      #pilot-barriers {
+        padding-left: 1.4rem;
+      }
+      #coverage-form {
+        max-width: 45rem;
+      }
+      #coverage-form label:not([for]) {
+        display: block;
+        margin-block: 0.7rem;
+      }
+      #models {
+        margin-top: 2.25rem;
+      }
+      #models [role="status"] {
+        color: var(--muted);
+      }
+      #pilot-status:focus {
+        outline: none;
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to pilot intake</a>
+    <header class="site-header">
+      <div class="header-wrap">
+        <a class="brand" href="index.html" aria-label="Second Fit home"
+          ><span class="brand-mark" aria-hidden="true"></span>Second Fit<span
+            class="brand-period"
+            >.</span
+          ></a
+        >
+        <nav class="site-nav" aria-label="Main">
+          <a href="carbon.html">Carbon lab</a
+          ><a href="workspace.html">Workspace</a
+          ><a href="evidence.html">Evidence</a
+          ><a
+            class="repo-link"
+            href="https://github.com/rongsenzhang/second-fit-repair-lab"
+            >GitHub</a
+          >
+        </nav>
+      </div>
+    </header>
+    <main class="carbon-main home-width" id="main">
+      <header class="carbon-intro">
+        <p class="kicker"><span class="kicker-rule"></span>Partner pilot</p>
+        <h1>Follow the <em>fit.</em></h1>
+        <p>
+          Bring a de-identified repair log to see where requests reach a
+          qualified offer, how often an offered part is fitted and which
+          outcomes still need follow-up.
+        </p>
+      </header>
+      <section class="study-board" id="import" aria-labelledby="import-title">
+        <div class="study-head">
+          <div><h2 id="import-title">Import your observations</h2></div>
+          <a
+            class="source-button"
+            href="data/pilot-observation-template.csv"
+            download
+            >Download blank CSV</a
+          >
+        </div>
+        <p>
+          Use one row per repair opportunity. Include requests that found no
+          stock and offers with an outstanding outcome. Enter only authorised,
+          de-identified observations. The file is processed in memory in this
+          browser and cleared when you leave or reload.
+        </p>
+        <div id="pilot-import-controls">
+          <label for="pilot-file"
+            ><strong>Choose a UTF-8 CSV</strong> · up to 5 MB and 10,000
+            observations</label
+          ><input id="pilot-file" type="file" accept=".csv,text/csv" /><button
+            type="button"
+            class="source-button"
+            id="clear-pilot"
+            disabled
+          >
+            Clear observations
+          </button>
+        </div>
+        <p id="pilot-status" role="status">No observations loaded.</p>
+        <p>
+          <a
+            href="https://github.com/rongsenzhang/second-fit-repair-lab/blob/main/docs/pilot-fields.md"
+            >Column definitions, denominators and model requirements</a
+          >
+        </p>
+        <noscript
+          ><p>
+            Enable JavaScript to import a local file and calculate its results.
+          </p></noscript
+        >
+        <div id="pilot-results" hidden>
+          <h3>Observed repair opportunities</h3>
+          <dl class="pilot-summary" id="pilot-counts"></dl>
+          <h3>Offer and fitting rates</h3>
+          <dl class="pilot-summary" id="pilot-rates"></dl>
+          <p class="chart-caption" id="pilot-missing"></p>
+          <h3>Comparable delivered quotes by component family</h3>
+          <p>
+            Count each formal qualified offer with both delivered quotes once.
+            Each price covers all units requested on the same delivery and VAT
+            basis. A positive gap means the new option was quoted higher. A
+            negative gap means reclaimed was quoted higher.
+          </p>
+          <p class="chart-caption" id="pilot-quote-coverage"></p>
+          <div
+            class="stage-scroller"
+            tabindex="0"
+            aria-label="Comparison of contemporaneous quotes by component family"
+          >
+            <table class="carbon-stages" id="pilot-quotes">
+              <thead>
+                <tr>
+                  <th scope="col">Part family</th>
+                  <th scope="col">Qualified offers</th>
+                  <th scope="col">With both quotes</th>
+                  <th scope="col">Missing a quote</th>
+                  <th scope="col">New quoted total</th>
+                  <th scope="col">Reclaimed quoted total</th>
+                  <th scope="col">New minus reclaimed</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="chart-caption">
+            Families are ordered by the number of comparable offers. Totals
+            cover only those offers, including ones awaiting a decision. Actual
+            expenditure or savings would require invoices and fitting outcomes.
+          </p>
+          <details class="study-details">
+            <summary>Component families and recorded barriers</summary>
+            <div
+              class="stage-scroller"
+              tabindex="0"
+              aria-label="Component family breakdown"
+            >
+              <table class="carbon-stages" id="pilot-breakdown">
+                <thead>
+                  <tr>
+                    <th scope="col">Part family</th>
+                    <th scope="col">Requests</th>
+                    <th scope="col">With stock</th>
+                    <th scope="col">Qualified</th>
+                    <th scope="col">Offered</th>
+                    <th scope="col">Known outcomes</th>
+                    <th scope="col">Fitted</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <p>
+              Stock counts requests with a positive stock observation. The same
+              physical unit can appear in more than one request.
+            </p>
+            <h3>Recorded barriers</h3>
+            <ul id="pilot-barriers"></ul>
+          </details>
+        </div>
+      </section>
+      <section class="study-board" id="models" aria-labelledby="models-title">
+        <h2 id="models-title">Check what the history supports</h2>
+        <h3>Qualified-offer uptake</h3>
+        <div role="status" id="uptake-result">
+          Not estimable. Load qualified offers with dated outcomes, promised
+          delivery times and like-for-like quotes.
+        </div>
+        <h3>Weekly requested units</h3>
+        <p>
+          Confirm when every incoming request was recorded across the included
+          sites and component families. This allows weeks with zero demand to be
+          counted.
+        </p>
+        <form class="freight-form" id="coverage-form">
+          <div class="freight-fields">
+            <div>
+              <label for="coverage-start">Coverage starts</label
+              ><input type="date" id="coverage-start" required />
+            </div>
+            <div>
+              <label for="coverage-end">Coverage ends</label
+              ><input type="date" id="coverage-end" required />
+            </div>
+          </div>
+          <label
+            ><input id="complete-coverage" type="checkbox" /> Every request in
+            this interval is represented, including periods with no
+            demand.</label
+          >
+          <button class="button" id="apply-coverage" type="submit" disabled>
+            Evaluate demand history
+          </button>
+        </form>
+        <div role="status" id="demand-result">
+          Not estimable. A dated, complete request history is needed.
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p>Second Fit · Independent research demonstration by Rongsen Zhang</p>
+        <p>
+          <a href="https://github.com/rongsenzhang/second-fit-repair-lab"
+            >Source on GitHub</a
+          >
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

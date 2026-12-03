@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Reproduce published UK repair carbon estimates, check the original tables and calculate freight from your own consignment measurements."
+    />
+    <title>Carbon evidence lab · Second Fit</title>
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="carbon.css" />
+    <script type="module" src="carbon.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to carbon evidence</a>
+    <header class="site-header">
+      <div class="header-wrap">
+        <a class="brand" href="index.html" aria-label="Second Fit home"
+          ><span class="brand-mark" aria-hidden="true"></span>Second Fit<span
+            class="brand-period"
+            >.</span
+          ></a
+        >
+        <nav class="site-nav" aria-label="Main">
+          <a href="carbon.html" aria-current="page">Carbon lab</a
+          ><a href="workspace.html">Workspace</a
+          ><a href="evidence.html">Evidence</a
+          ><a
+            class="repo-link"
+            href="https://github.com/rongsenzhang/second-fit-repair-lab"
+            >GitHub</a
+          >
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="carbon-main home-width">
+      <header class="carbon-intro">
+        <p class="kicker">
+          <span class="kicker-rule"></span>Carbon evidence lab
+        </p>
+        <h1>Repair, reuse<br />or <em>buy new?</em></h1>
+        <p>
+          Compare published estimates for the
+          <strong>same damaged VW ID.3 component</strong>. Change the repair
+          route and see the source figures, the arithmetic and what a repair
+          team would need to check.
+        </p>
+      </header>
+
+      <section class="study-board" aria-labelledby="study-heading">
+        <div class="study-head">
+          <div>
+            <p class="evidence-tag">Published UK study · 2024</p>
+            <h2 id="study-heading">Reproduce a comparison</h2>
+          </div>
+          <a
+            class="source-button"
+            id="top-source"
+            href="https://www.azt-automotive.com/_Resources/Persistent/824fbf239eeaccffb9ab6b9dee4c9b0c3e93303a/AZT_Summary%20VRA%20Study.pdf#page=12"
+            >Open original figure</a
+          >
+        </div>
+        <noscript
+          ><p>
+            The main study estimates 112.5 kg CO₂e for a European new front door
+            and 43.8 for the UK reclaimed route. Enable JavaScript to compare
+            other scenarios.
+          </p></noscript
+        >
+        <div class="study-result" aria-live="polite" aria-atomic="true">
+          <p class="result-label" id="result-context">
+            Front door · UK workshop electricity mix
+          </p>
+          <p class="result-number">
+            <strong id="study-delta">68.7</strong>
+            <span id="delta-unit">kg CO₂e lower</span>
+          </p>
+          <p id="study-equation" class="study-equation">
+            112.5 − 43.8 = 68.7 kg CO₂e
+          </p>
+          <p id="study-explain"></p>
+        </div>
+        <div class="study-config">
+          <label
+            >Component or repair job<select
+              id="study-case"
+              aria-label="Component or repair job"
+            ></select
+          ></label>
+          <label>Energy scenario<select id="study-scenario"></select></label>
+          <label>Baseline route<select id="study-base"></select></label>
+          <label>Alternative route<select id="study-alt"></select></label>
+        </div>
+        <h3 class="bar-title">All routes in this published scenario</h3>
+        <p class="chart-caption" id="study-unit"></p>
+        <div id="route-bars" class="route-bars"></div>
+        <p class="chart-caption">
+          <a
+            id="chart-source"
+            href="https://www.vracertification.org.uk/wp-content/uploads/2024/09/ODH-report-19-08-24-EU.pdf"
+            >Study source</a
+          >
+          ·
+          <a
+            href="https://github.com/rongsenzhang/second-fit-repair-lab/blob/main/docs/published-carbon.md"
+            >Data and transcription notes</a
+          >
+        </p>
+        <details class="study-details" id="process-details">
+          <summary>Inspect the process stages and rounding</summary>
+          <div id="study-stages"></div>
+        </details>
+      </section>
+
+      <section class="boundary-grid" aria-label="Interpreting the evidence">
+        <article>
+          <p class="eyebrow">Unit and boundary</p>
+          <h2>Back on the road</h2>
+          <p>
+            The published study follows one specified repair through to the
+            vehicle returning to the road and includes process waste. Painting
+            and curing matter for the panels. The four-part job combines a front
+            bumper, a headlight, a bonnet and a front door.
+          </p>
+          <a
+            href="https://www.vracertification.org.uk/wp-content/uploads/2024/09/ODH-report-19-08-24-EU.pdf#page=9"
+            >Read the study boundary, p. 9</a
+          >
+        </article>
+        <article>
+          <p class="eyebrow">Decision at the repair centre</p>
+          <h2>Check what is feasible</h2>
+          <p>
+            Engineering first checks whether the actual damage can be repaired
+            and whether a donor part meets the applicable repair instructions.
+            Before using the study figures locally, record material, paint and
+            cure requirements, site energy, logistics and rework. Those
+            conditions can change the comparison.
+          </p>
+          <a href="evidence.html#field">Examine documented UK cases</a>
+        </article>
+      </section>
+      <section
+        id="freight"
+        class="freight-section"
+        aria-labelledby="freight-title"
+      >
+        <div class="freight-intro">
+          <p class="eyebrow">UK government conversion factor · 2026</p>
+          <h2 id="freight-title">Audit one freight leg</h2>
+          <p>
+            Enter a consignment’s packed mass and road distance. This
+            calculation allocates a share of a diesel rigid HGV’s emissions
+            using the UK average-laden factor. Use measured consignment
+            quantities from a delivery record.
+          </p>
+          <a
+            href="https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026"
+            >Government factors and workbook</a
+          >
+        </div>
+        <form id="freight-form" class="freight-form">
+          <div class="freight-fields">
+            <label
+              >Packed mass (kg)<input
+                id="mass"
+                type="number"
+                min="0"
+                step="any"
+                required
+                inputmode="decimal" /></label
+            ><label
+              >Road distance (km)<input
+                id="km"
+                type="number"
+                min="0"
+                step="any"
+                required
+                inputmode="decimal"
+            /></label>
+          </div>
+          <p class="equation-line">
+            Packed kg ÷ 1,000 × km × 0.24279 kg CO₂e per tonne-km
+          </p>
+          <button type="submit" class="button">
+            Calculate freight emissions
+          </button>
+          <div id="freight-result" aria-live="polite"></div>
+          <details class="study-details">
+            <summary>Factor components and scope</summary>
+            <p>
+              <strong>0.19947</strong> operating emissions +
+              <strong>0.04332</strong> upstream fuel emissions =
+              <strong>0.24279</strong> kg CO₂e per tonne-km. The calculation
+              covers an allocated freight leg. Use an appropriate mode and
+              loading basis for other vehicles or a dedicated trip.
+            </p>
+            <p>
+              The 2024 study uses its original transport assumptions. The
+              worksheet applies the 2026 factors to a separately entered freight
+              movement.
+            </p>
+            <a
+              href="https://github.com/rongsenzhang/second-fit-repair-lab/blob/main/docs/published-carbon.md"
+              >Workbook row IDs and applicability</a
+            >
+          </details>
+        </form>
+      </section>
+
+      <section id="pilot" class="pilot-section" aria-labelledby="pilot-title">
+        <div>
+          <p class="eyebrow">Proposed KTP pilot</p>
+          <h2 id="pilot-title">Follow an offer through to fitting</h2>
+          <p>
+            For one component family at one site, keep a row for every eligible
+            repair opportunity, including missed offers and declined parts. That
+            gives the monthly review a denominator and a reason to investigate.
+          </p>
+        </div>
+        <ol class="pilot-list">
+          <li>
+            <strong>Claims and engineering</strong
+            ><span
+              >Record the damage assessment, repair options, approval status and
+              any reason for referral.</span
+            >
+          </li>
+          <li>
+            <strong>Procurement and the repairer</strong
+            ><span
+              >Match a dated donor offer to the variant, promised arrival,
+              actual delivery, fit or return. Preserve the reason for a missed
+              fit.</span
+            >
+          </li>
+          <li>
+            <strong>Sustainability and the project lead</strong
+            ><span
+              >Compare eligible, offered and fitted counts. Report modelled
+              carbon only for a documented counterfactual. Review rework, total
+              cost and customer wait alongside it.</span
+            >
+          </li>
+        </ol>
+        <div class="pilot-actions">
+          <a class="button" href="pilot.html">Open pilot intake</a
+          ><a href="data/pilot-observation-template.csv" download
+            >Download the blank pilot log</a
+          ><a
+            href="https://github.com/rongsenzhang/second-fit-repair-lab/blob/main/docs/pilot-fields.md"
+            >Fields and KPI definitions</a
+          ><a href="workspace.html#workshop">Practise the monthly review</a>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p>Second Fit · Independent research demonstration by Rongsen Zhang</p>
+        <p>
+          <a href="https://github.com/rongsenzhang/second-fit-repair-lab"
+            >Source on GitHub</a
+          >
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

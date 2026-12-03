@@ -69,161 +69,306 @@ async function downloadFrom(page, control) {
   };
 }
 
-async function checkCsv(page, filename, header, count) {
-  const link = page.locator('a[download][href$="' + filename + '"]');
+async function caseChoice(page, id) {
+  if (page.viewportSize().width < 500) {
+    await page.selectOption("#quick-case", id);
+  } else {
+    await page.locator('[data-case="' + id + '"]').click();
+  }
+}
+
+async function verifyCarbon(page) {
+  await page.goto(route("index.html"));
+  assert.match(await page.locator("#poster-routes").innerText(), /112\.5/);
+  await checkLayout(page, "Home");
+  await page
+    .getByRole("link", { name: "Check the carbon calculation" })
+    .click();
+  await page
+    .locator("#study-case option")
+    .first()
+    .waitFor({ state: "attached" });
   assert.equal(
-    await link.evaluate((element) => element.href),
-    route("data/" + filename),
+    await page.locator("#study-equation").innerText(),
+    "112.5 − 43.8 = 68.7 kg CO₂e",
+  );
+  assert.match(
+    await page.locator("#top-source").getAttribute("href"),
+    /#page=12$/,
+  );
+  await page.locator("#process-details summary").click();
+  await page.locator("#open-basket").click();
+  assert.equal(await page.inputValue("#study-case"), "basket");
+  assert.equal(
+    await page.locator("#study-equation").innerText(),
+    "282.6 − 131.8 = 150.8 kg CO₂e",
+  );
+  assert.match(
+    await page.locator("#study-stages").innerText(),
+    /Painting and curing/,
+  );
+  await page.selectOption("#study-scenario", "solar");
+  await page.selectOption("#study-base", "repair");
+  await page.selectOption("#study-alt", "reuse");
+  assert.equal(
+    await page.locator("#study-equation").innerText(),
+    "81.5 − 97.5 = -16.0 kg CO₂e",
+  );
+  assert.match(await page.locator("#delta-unit").innerText(), /higher/);
+  await page.reload();
+  assert.equal(await page.inputValue("#study-case"), "basket");
+  assert.equal(await page.inputValue("#study-scenario"), "solar");
+  assert.match(
+    await page.locator("#chart-source").getAttribute("href"),
+    /#page=19$/,
+  );
+
+  // Boundary input: exactly one tonne-km reproduces the official factor.
+  await page.fill("#mass", "1000");
+  await page.fill("#km", "1");
+  await page.locator('#freight-form [type="submit"]').click();
+  assert.match(
+    await page.locator("#freight-result").innerText(),
+    /0\.24279 kg CO₂e/,
+  );
+  await page.fill("#km", "2");
+  assert.equal(await page.locator("#freight-result").innerText(), "");
+  await checkLayout(page, "Carbon lab");
+}
+
+async function verifyFieldCases(page) {
+  await page.goto(route("index.html"));
+  await page.getByRole("link", { name: "Explore a repair case" }).click();
+  await page.locator("#case-detail h2").waitFor();
+  assert.match(await page.locator("#case-detail").innerText(), /Same day/);
+  assert.match(await page.locator(".case-metrics").innerText(), /<50%/);
+  assert.match(
+    await page.locator("#case-detail").innerText(),
+    /Case footprint unreported/,
+  );
+  assert.match(
+    await page
+      .locator("#case-detail .source-list a")
+      .first()
+      .getAttribute("href"),
+    /synetiq\.co\.uk/,
+  );
+  for (const [id, figure] of [
+    ["aviva-repair-authority", "£4,100"],
+    ["ageas-donor-loop", "13,221"],
+    ["stechford-customer-choice", "£2,000,000"],
+    ["birmingham-dismantlers", "44"],
+    ["uk-fleet-exposure", "1,259,187"],
+  ]) {
+    await caseChoice(page, id);
+    assert.ok(
+      (await page.locator(".case-metrics").innerText()).includes(figure),
+      id,
+    );
+    assert.ok((await page.locator("#case-detail .source-list a").count()) > 0);
+    assert.equal(new URL(page.url()).searchParams.get("case"), id);
+    await checkLayout(page, id);
+  }
+}
+
+async function verifyPortfolio(page) {
+  await changeView(page, "portfolio");
+  await page.locator("#fleet-trend").waitFor();
+  assert.match(await page.locator(".fleet-number").innerText(), /1,259,187/);
+  await page.selectOption("#fleet-model", "LAND ROVER RANGE ROVER");
+  await page.selectOption("#fleet-quarter", "2026 Q2");
+  assert.match(await page.locator(".fleet-number").innerText(), /90,764/);
+  assert.match(await page.locator(".fleet-change").innerText(), /\+334 cars/);
+  assert.equal(await page.locator("#fleet-table tbody tr").count(), 4);
+  await page.selectOption("#fleet-quarter", "2017 Q1");
+  assert.match(await page.locator(".fleet-number").innerText(), /85,472/);
+  assert.match(
+    await page.locator(".fleet-change").innerText(),
+    /First quarter/,
+  );
+  await page.locator("#fleet-result details summary").click();
+  assert.equal(
+    await page.locator("#fleet-result details tbody tr").count(),
+    38,
+  );
+  await checkLayout(page, "Fleet history");
+  const link = page.locator('a[download][href$="uk-licensed-car-stock.csv"]');
+  assert.equal(
+    await link.evaluate((a) => a.href),
+    route("data/uk-licensed-car-stock.csv"),
   );
   const file = await downloadFrom(page, link);
-  assert.equal(file.name, filename);
   const lines = file.body.trimEnd().split(/\r?\n/);
-  assert.ok(lines[0].split(",").includes(header));
-  assert.equal(lines.length - 1, count, "Unexpected row count for " + filename);
+  assert.equal(lines[0], "quarter,make,generic_model,licensed_cars");
+  assert.equal(lines.length - 1, 152);
+  assert.ok(lines.includes("2026 Q2,LAND ROVER,LAND ROVER RANGE ROVER,90764"));
 }
 
-async function workshopChecks(page) {
-  await page.locator("[data-workshop-case]").first().click();
-  await page.selectOption("[name=owner]", "Procurement");
-  await page.selectOption("[name=decision]", "Review supply or timing");
-  const action = "Confirm alternative stock for this synthetic repair.";
-  await page.fill("[name=action]", action);
-  await page.getByRole("button", { name: "Save workshop action" }).click();
+async function verifyWorkshop(page) {
+  await changeView(page, "workshop");
+  await page.selectOption("#note-case", "aviva-repair-authority");
+  for (const [option, feedback] of [
+    ["0", /Reconsider/],
+    ["2", /Correct/],
+  ]) {
+    await page.locator('#training-form [value="' + option + '"]').check();
+    await page.getByRole("button", { name: "Check answer" }).click();
+    assert.match(
+      await page.locator(".training-feedback").innerText(),
+      feedback,
+    );
+  }
+  const note = "Check who authorised the proposed repair.";
+  await page.selectOption('[name="owner"]', "Claims");
+  await page.fill('[name="action"]', note);
+  await page.getByRole("button", { name: "Save review action" }).click();
   await page.reload();
-  assert.ok((await page.locator("#action-list").innerText()).includes(action));
-  await page.locator('#training-form [value="0"]').check();
-  await page.getByRole("button", { name: "Check answer" }).click();
+  await page.locator("#action-list li").waitFor();
+  assert.ok((await page.locator("#action-list").innerText()).includes(note));
+  const briefing = await downloadFrom(page, page.locator("#download-review"));
   assert.match(
-    await page.locator(".training-feedback").innerText(),
-    /Reconsider/,
-  );
-  await page.locator('#training-form [value="1"]').check();
-  await page.getByRole("button", { name: "Check answer" }).click();
-  assert.match(await page.locator(".training-feedback").innerText(), /Correct/);
-
-  const review = await downloadFrom(page, page.locator("#download-review"));
-  assert.match(
-    review.name,
+    briefing.name,
     /^second-fit-monthly-review-\d{4}-\d{2}-\d{2}\.md$/,
   );
-  assert.ok(review.body.includes(action));
-  assert.ok(review.body.includes(route("workspace.html?case=C-1050")));
-  assert.ok(review.body.includes(route("evidence.html#methods")));
-  assert.match(review.body, /if all allocated donors are fitted/);
+  assert.ok(briefing.body.includes(note));
+  assert.match(briefing.body, /DRN-5989059\.pdf/);
+  assert.match(briefing.body, /2017 Q1: 85,472/);
+  assert.ok(
+    briefing.body.includes(route("workspace.html?case=aviva-repair-authority")),
+  );
   await page.locator("[data-remove]").click();
-  assert.match(
-    await page.locator("#action-list").innerText(),
-    /No workshop actions/,
-  );
-}
-
-async function desktopChecks() {
-  const page = await newPage(1440);
-  await page.goto(route("index.html"));
-  const historySize = Number(
-    (await page.locator("#count-history").innerText()).replaceAll(",", ""),
-  );
-  const queueSize = Number(
-    (await page.locator("#count-cases").innerText()).replaceAll(",", ""),
-  );
-  assert.ok(historySize > 2000 && queueSize >= 12);
-  await page.getByRole("link", { name: "Explore a repair case" }).click();
-  assert.equal(
-    new URL(page.url()).pathname,
-    new URL(route("workspace.html")).pathname,
-  );
-  await page.selectOption("#offer-select", "U-713");
-  assert.match(
-    await page.locator("#case-detail").innerText(),
-    /Comparison withheld/,
-  );
-  await page.selectOption("#offer-select", "U-712");
-  await page.getByText("Carbon by process stage", { exact: true }).click();
-  assert.match(
-    await page.locator(".stage-chart").innerText(),
-    /Allocated road freight/,
-  );
-
-  await page.goto(route("workspace.html?case=C-1043&offer=invalid#cases"));
-  assert.match(
-    await page.locator("#case-detail h2").innerText(),
-    /Door moulding/,
-  );
-  await page.locator("#scenario-panel summary").first().click();
-  await page.locator("[data-preset=intensive]").click();
-  assert.match(
-    await page.locator("#case-detail").innerText(),
-    /higher emissions/,
-  );
-  const scenarioUrl = page.url();
-  await page.goto("about:blank");
-  await page.goto(scenarioUrl);
-  assert.match(
-    await page.locator("#case-detail").innerText(),
-    /higher emissions/,
-  );
-  await page.locator("#scenario-panel summary").first().click();
-  await page.locator("[data-preset=reference]").click();
-  assert.doesNotMatch(
-    await page.locator("#case-detail").innerText(),
-    /higher emissions/,
-  );
-  await page.selectOption("#case-filter", "no-stock");
-  assert.match(await page.locator("#case-detail").innerText(), /C-1045/);
-
-  await changeView(page, "portfolio");
-  assert.match(await page.locator("#portfolio").innerText(), /6 \/ 12/);
-  await page.locator(".forecast-chart").waitFor({ state: "visible" });
-  await checkCsv(page, "synthetic-history.csv", "accepted", historySize);
-  await checkCsv(page, "reference-queue.csv", "allocated_unit", queueSize);
-  await page.getByRole("link", { name: "Review the research methods" }).click();
-  assert.equal(page.url(), route("evidence.html#methods"));
-  await page.locator("#methods").waitFor({ state: "visible" });
-  await page.goBack();
-  await page.locator("[data-open-case=C-1050]").click();
-  assert.match(
-    await page.locator("#case-detail").innerText(),
-    /Already allocated/,
-  );
-  await workshopChecks(page);
-  await page.close();
-}
-
-async function mobileChecks(width) {
-  const page = await newPage(width);
-  await page.goto(route("index.html"));
-  await checkLayout(page, "Landing page");
-  await page.getByRole("link", { name: "Explore a repair case" }).click();
-  await page.locator("#quick-case").waitFor({ state: "visible" });
-  await page.selectOption("#quick-case", "C-1046");
-  assert.match(await page.locator("#case-detail").innerText(), /Excluded/);
-  await page.selectOption("#quick-case", "C-1043");
-  await page.locator("#scenario-panel summary").first().click();
-  await page.locator("[data-preset=intensive]").click();
-  await checkLayout(page, "Case explorer with scenario open");
-  assert.match(
-    await page.locator("#case-detail").innerText(),
-    /higher emissions/,
-  );
-  await changeView(page, "portfolio");
-  await page.getByText("Weekly demand and forecast", { exact: true }).click();
-  await checkLayout(page, "Portfolio with forecast expanded");
-  await page.locator(".forecast-chart").waitFor({ state: "visible" });
-  await changeView(page, "workshop");
-  await page.selectOption("#note-case", "C-1044");
-  assert.match(await page.locator("#note-case-context").innerText(), /Review/);
+  assert.match(await page.locator("#action-list").innerText(), /No actions/);
   await checkLayout(page, "Workshop");
-  await page.locator('.site-nav a[href="evidence.html"]').click();
-  await checkLayout(page, "Evidence page");
-  await page.close();
+}
+
+async function pilotUpload(page, contents) {
+  await page.locator("#pilot-file").setInputFiles({
+    name: "browser-regression.csv",
+    mimeType: "text/csv",
+    buffer: Buffer.from(contents),
+  });
+}
+
+async function verifyPilot(page) {
+  await page.goto(route("pilot.html"));
+  const blank = await downloadFrom(
+    page,
+    page.getByRole("link", { name: "Download blank CSV" }),
+  );
+  assert.equal(blank.name, "pilot-observation-template.csv");
+  const header = blank.body.trim();
+  assert.equal(header.split(/\r?\n/).length, 1);
+  const columns = header.split(",");
+  assert.ok(columns.includes("request_id") && columns.includes("outcome_on"));
+  // Isolated validation inputs only. They contain no personal or operational data.
+  const seed = {
+    opened_on: "2023-01-02",
+    site_code: "TEST",
+    part_family: "Input check",
+    requested_qty: "1",
+  };
+  const row = (fields) =>
+    columns.map((c) => ({ ...seed, ...fields })[c] || "").join(",");
+  const fixture = [
+    header,
+    row({
+      request_id: "test-fit",
+      stock_units_seen: "1",
+      qualified: "yes",
+      offer_made: "yes",
+      offered_on: "2023-01-02",
+      fitted_qty: "1",
+      outcome_on: "2023-01-03",
+      lead_days: "1",
+      new_quote_gbp: "10",
+      reuse_quote_gbp: "7",
+    }),
+    row({
+      request_id: "test-await",
+      qualified: "yes",
+      offer_made: "yes",
+      offered_on: "2023-01-02",
+    }),
+    row({
+      request_id: "test-none",
+      stock_units_seen: "0",
+      qualified: "yes",
+      offer_made: "no",
+      barrier_code: "availability",
+    }),
+  ].join("\n");
+  await pilotUpload(page, header);
+  await page.getByText(/Valid blank template/).waitFor();
+  assert.ok(await page.locator("#pilot-results").isHidden());
+  await pilotUpload(page, fixture);
+  await page.getByText("3 observations loaded locally.").waitFor();
+  assert.match(
+    await page.locator("#pilot-rates").innerText(),
+    /2 \/ 3 · 66\.7%/,
+  );
+  assert.match(
+    await page.locator("#pilot-rates").innerText(),
+    /1 \/ 1 · 100\.0%/,
+  );
+  assert.match(
+    await page.locator("#pilot-missing").innerText(),
+    /outstanding outcome: 1/,
+  );
+  assert.match(
+    await page.locator("#uptake-result").innerText(),
+    /Not estimable/,
+  );
+  await page
+    .getByText("Component families and recorded barriers", { exact: true })
+    .click();
+  assert.match(
+    await page.locator("#pilot-barriers").innerText(),
+    /availability/i,
+  );
+  await page.fill("#coverage-start", "2023-01-02");
+  await page.fill("#coverage-end", "2023-01-08");
+  await page.check("#complete-coverage");
+  await page.locator("#apply-coverage").click();
+  assert.match(
+    await page.locator("#demand-result").innerText(),
+    /Not estimable/,
+  );
+  await checkLayout(page, "Pilot intake with data");
+  await pilotUpload(page, header + "\ninvalid");
+  await page.locator('#pilot-status[data-error="true"]').waitFor();
+  assert.ok(await page.locator("#pilot-results").isHidden());
+  await pilotUpload(page, fixture);
+  await page.getByText("3 observations loaded locally.").waitFor();
+  await page.locator("#clear-pilot").click();
+  assert.ok(await page.locator("#pilot-results").isHidden());
+  await pilotUpload(page, fixture);
+  await page.getByText("3 observations loaded locally.").waitFor();
+  await page.reload();
+  assert.ok(await page.locator("#pilot-results").isHidden());
 }
 
 try {
-  await desktopChecks();
-  for (const width of [320, 390]) await mobileChecks(width);
+  for (const width of [1440, 390, 320]) {
+    const page = await newPage(width);
+    await verifyCarbon(page);
+    await verifyFieldCases(page);
+    await verifyPortfolio(page);
+    await verifyWorkshop(page);
+    await verifyPilot(page);
+    await page.goto(route("evidence.html#material-flow"));
+    assert.equal(await page.locator("#material-rate").innerText(), "85.2%");
+    await page.selectOption("#material-metric", "recovery");
+    assert.equal(await page.locator("#material-rate").innerText(), "92.8%");
+    assert.match(
+      await page.locator("#material-equation").innerText(),
+      /1,475,215 t ÷ 1,589,882 t/,
+    );
+    await checkLayout(page, "Evidence");
+    await page.close();
+  }
   assert.deepEqual(issues, [], "Page or resource failures");
   console.log(
-    "Browser smoke checks passed on desktop, 320px and 390px viewports.",
+    "Browser checks passed for the public evidence and pilot workflows at 1440px, 390px and 320px.",
   );
 } finally {
   await browser.close();

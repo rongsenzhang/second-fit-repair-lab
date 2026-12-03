@@ -9,6 +9,7 @@
       content="Public research behind Second Fit, an independent demonstration of recycled-parts decisions for UK motor repairs."
     />
     <title>Evidence and sources · Second Fit</title>
+    <script type="module" src="evidence.js"></script>
     <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="site.css" />
   </head>
@@ -23,7 +24,8 @@
           ></a
         >
         <nav class="site-nav" aria-label="Main">
-          <a href="workspace.html">Workspace</a
+          <a href="carbon.html">Carbon lab</a
+          ><a href="workspace.html">Workspace</a
           ><a href="evidence.html" aria-current="page">Evidence</a
           ><a
             class="repo-link"
@@ -37,22 +39,175 @@
       <div class="evidence-wrap">
         <header class="evidence-intro">
           <p class="eyebrow">Field notes · 3 December 2026</p>
-          <h1>The evidence behind Second Fit.</h1>
+          <h1>Evidence for a repair pilot.</h1>
           <p>
-            UK repair networks already use reclaimed parts. Their experience
-            helps explain why a part on a shelf can still be a poor fit for a
-            repair. These sources shaped the questions in the
-            <a href="workspace.html">demonstration</a>. All case records and
-            model outputs in the workspace are synthetic.
+            These sources answer different questions. A case record can
+            establish what happened to a repair. A carbon study estimates the
+            consequences of comparable routes. National fleet counts describe
+            the vehicles on the road. Each result below links back to its own
+            source and population.
           </p>
+          <div class="field-intro-links">
+            <a class="button" href="workspace.html">Read the case records</a
+            ><a href="carbon.html">Reproduce the carbon study</a>
+          </div>
         </header>
         <nav class="evidence-nav" aria-label="On this page">
-          <a href="#business">The repair journey</a>
+          <a href="#field">Documented outcomes</a
+          ><a href="#business">The repair journey</a>
+          <a href="#material-flow">Material flows</a>
           <a href="#market">Market practice</a>
           <a href="#research">Research team</a>
           <a href="#methods">Model boundaries</a>
           <a href="#scope">Project remit</a>
         </nav>
+        <section class="evidence-section" id="field">
+          <h2>What actually happened?</h2>
+          <div class="evidence-grid">
+            <article class="source-card">
+              <h3>An order was dispatched</h3>
+              <p>
+                SYNETIQ reports dispatching a grade-A Range Rover bonnet for an
+                esure repair on the day it was sourced. A part-level carbon
+                result and delivery timestamp are absent from the account.
+              </p>
+              <p class="source-links">
+                <a
+                  href="https://www.synetiq.co.uk/casestudy/esure-and-synetiqs-mygreenparts-gets-policyholders-car-back-on-the-road/"
+                  >Supplier case record</a
+                >
+                ·
+                <a href="workspace.html?case=esure-bonnet#cases"
+                  >Inspect the case</a
+                >
+              </p>
+            </article>
+            <article class="source-card">
+              <h3>A repair was proposed</h3>
+              <p>
+                In a documented Aviva claim, an independent repairer proposed
+                £4,100 using green parts. The finance company later objected and
+                the customer’s preference changed. The proposal establishes a
+                quote; the record gives no verified saving from a completed fit.
+              </p>
+              <p class="source-links">
+                <a
+                  href="https://www.financial-ombudsman.org.uk/decision/DRN-5989059.pdf#page=4"
+                  >Ombudsman decision, p. 4</a
+                >
+                ·
+                <a href="workspace.html?case=aviva-repair-authority#cases"
+                  >Inspect the case</a
+                >
+              </p>
+            </article>
+            <article class="source-card">
+              <h3>A programme counted parts used</h3>
+              <p>
+                Ageas reports 13,221 green parts used in customer repairs during
+                2024. This is a count of components across a programme.
+                Calculating uptake by repair would also require a count of
+                eligible repairs and their outcomes.
+              </p>
+              <p class="source-links">
+                <a
+                  href="https://www.ageas.co.uk/about-ageas/sustainability/sustainable-operations/making-insurance-claims-more-sustainable/"
+                  >Ageas operational report</a
+                >
+                ·
+                <a href="workspace.html?case=ageas-donor-loop#cases"
+                  >Check the measures</a
+                >
+              </p>
+            </article>
+            <article class="source-card">
+              <h3>Aviva asked drivers about reuse</h3>
+              <p>
+                Censuswide surveyed 1,281 UK drivers for Aviva in August 2023.
+                Of respondents, 58% said they would be likely to use a reclaimed
+                part if their car needed repair. To measure actual uptake, a
+                repairer would also need dated offers, decisions and fitting
+                records.
+              </p>
+              <p class="source-links">
+                <a
+                  href="https://www.aviva.com/newsroom/news-and-research-overview/news-releases/2023/09/almost-three-in-five-motorists-likely-to-use-recycled-car-parts/"
+                  >Aviva survey and sample definition</a
+                >
+              </p>
+            </article>
+          </div>
+          <p>
+            <a
+              href="https://github.com/rongsenzhang/second-fit-repair-lab/blob/main/docs/field-evidence.md"
+              >Read the field notes, data provenance and open-data
+              attribution</a
+            >
+          </p>
+        </section>
+        <section
+          class="evidence-section"
+          id="material-flow"
+          aria-labelledby="material-title"
+        >
+          <p class="eyebrow">United Kingdom · 2018 end-of-life vehicles</p>
+          <h2 id="material-title">Where did the material go?</h2>
+          <p>
+            The UK submission records 1,406,975 end-of-life vehicles with a
+            total weight of 1,589,882 tonnes. Compare two official treatment
+            measures against that same vehicle mass.
+          </p>
+          <div class="material-panel">
+            <div>
+              <label for="material-metric">Treatment measure</label
+              ><select id="material-metric">
+                <option value="recycling">Reuse and recycling</option>
+                <option value="recovery">Reuse and recovery</option>
+              </select>
+            </div>
+            <div aria-live="polite" aria-atomic="true">
+              <strong id="material-rate">85.2%</strong>
+              <p id="material-equation">1,354,008 t ÷ 1,589,882 t × 100</p>
+            </div>
+          </div>
+          <p id="material-meaning">
+            The narrower measure combines component reuse and material
+            recycling. The broader recovery measure also includes other recovery
+            operations. The two measures overlap.
+          </p>
+          <p>
+            These are historical national totals. To measure waste avoided on a
+            repair, a site would need the part’s mass and evidence of what would
+            have happened to it under the alternative route.
+          </p>
+          <p>
+            Aviva’s 2024 group waste-reporting criteria explicitly exclude Solus
+            repair-centre waste. A site-level pilot therefore needs a separate
+            measurement record.
+            <a
+              href="https://www.aviva.com/content/dam/aviva-corporate/documents/investors/pdfs/reports/2024/aviva-plc-reporting-criteria-2024.pdf#page=14"
+              >Aviva reporting boundary</a
+            >
+          </p>
+          <p class="material-source-note">
+            GOV.UK identifies the workbook as the 2018 submission. It carries a
+            draft flag and one conflicting 2017 label. Exported material is
+            estimated. The OECD independently reports both percentages for 2018.
+          </p>
+          <p class="source-links">
+            <a href="https://www.gov.uk/guidance/elv">UK source and workbook</a>
+            ·
+            <a
+              href="https://www.oecd.org/en/publications/oecd-environmental-performance-reviews-united-kingdom-2022_b6a2be87-en/full-report/component-7.html"
+              >OECD review, section 2.5.3</a
+            >
+            ·
+            <a
+              href="https://github.com/rongsenzhang/second-fit-repair-lab/blob/main/docs/material-flows.md"
+              >Calculation and source notes</a
+            >
+          </p>
+        </section>
         <section class="evidence-section" id="business">
           <h2>The repair journey</h2>
           <div class="evidence-grid">
@@ -82,8 +237,9 @@
               <p>
                 Aviva describes grading parts and checking donor recalls. Its
                 repair specialists discuss fit, condition, sourcing delays and
-                transit damage. Second Fit makes the reasons for withholding a
-                candidate visible alongside the commercial opportunity.
+                transit damage. The case desk follows the sourcing decision.
+                Pilot intake records qualification, reported obstacles and
+                whether an offered part was fitted.
               </p>
               <p class="source-links">
                 <a
@@ -102,9 +258,9 @@
               <p>
                 Aviva’s climate disclosure describes reuse when new components
                 are unavailable or for older vehicles. Its annual report
-                discusses the economics of the whole repair network. Our
-                scenarios compare the two sourcing routes for the same
-                component. A network-wide saving cannot supply that comparison.
+                discusses the economics of the whole repair network. The carbon
+                lab uses a published VW ID.3 study to compare equivalent repair
+                routes for a defined component and electricity supply.
               </p>
               <p class="source-links">
                 <a
@@ -239,12 +395,13 @@
             </article>
           </div>
           <p>
-            The university also lists Minh Clarke for informal enquiries. The
-            public vacancy and project record leave the company supervisor
-            unnamed. For the operating perspective, Aviva’s own discussion
-            features Solus technical lead Andrew Hooker, transformation manager
-            Felicity Harer and Aviva motor supply-chain lead Gavin Gleed
-            speaking about technical suitability, delays and repair quality.
+            The vacancy names Drew Garrick for informal enquiries. A separate
+            university recruitment notice also lists Minh Clarke. The public
+            vacancy and project record leave the company supervisor unnamed. For
+            the operating perspective, Aviva’s own discussion features Solus
+            technical lead Andrew Hooker, transformation manager Felicity Harer
+            and Aviva motor supply-chain lead Gavin Gleed speaking about
+            technical suitability, delays and repair quality.
           </p>
           <p class="source-links">
             <a
@@ -259,59 +416,53 @@
           </p>
         </section>
         <section class="evidence-section" id="methods">
-          <h2>What the models measure</h2>
+          <h2>How each number is produced</h2>
           <div class="evidence-grid">
             <article class="source-card">
-              <h3>One equivalent part delivered</h3>
+              <h3>Published comparative carbon</h3>
               <p>
-                Each route supplies the same component to a repair centre,
-                assuming equal fit and service life. The model compares new
-                manufacture with recovery and preparation, then adds packaging
-                and freight to each. Component mass retained and process waste
-                are reported separately.
+                The UK VW ID.3 study gives emissions estimates for repairing a
+                damaged part or replacing it. The carbon lab uses the published
+                figures at their source precision and shows the subtraction for
+                each comparison.
               </p>
               <p class="source-links">
+                <a href="carbon.html">Open the carbon lab</a> ·
                 <a
-                  href="https://github.com/rongsenzhang/second-fit-repair-lab/blob/main/model/README.md"
-                  >Inventory, functional unit and exclusions</a
+                  href="https://www.vracertification.org.uk/wp-content/uploads/2024/09/ODH-report-19-08-24-EU.pdf#page=19"
+                  >Four-part study results</a
                 >
               </p>
             </article>
             <article class="source-card">
-              <h3>One published freight factor</h3>
+              <h3>Measured freight activity</h3>
               <p>
-                The model uses 0.24279 kg CO₂e per tonne-kilometre for allocated
-                diesel rigid-truck freight, including upstream fuel emissions.
-                Component footprints, quoted prices, distances and preparation
-                loads are illustrative. Change them to see how a decision can
-                reverse.
+                A separate worksheet applies the UK government’s 2026 factor to
+                a packed mass and distance entered by the reviewer. The result
+                covers the allocated freight leg only. It does not certify the
+                footprint of a replacement component.
               </p>
               <p class="source-links">
+                <a href="carbon.html#freight">Inspect the equation</a> ·
                 <a
                   href="https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026"
-                  >UK government conversion factors</a
-                >
-                ·
-                <a
-                  href="workspace.html?case=C-1043&amp;prepMultiplier=3&amp;manufacturingMultiplier=0.5#cases"
-                  >See a reversed comparison</a
+                  >DESNZ source workbook</a
                 >
               </p>
             </article>
             <article class="source-card">
-              <h3>Two models with time-held-out checks</h3>
+              <h3>Operational adoption</h3>
               <p>
-                A fixed seed creates 72 weeks of fictional requests. A ridge
-                regression forecasts weekly intake. A logistic regression
-                estimates whether an eligible offer is taken up. Both are tested
-                on later weeks and compared with simple baselines. A pilot would
-                need separate operational data to establish accuracy.
+                A repair site would need dated opportunities, stock checks,
+                offers and outcomes. Pilot intake accepts an authorised
+                de-identified log. Any rates or model scores depend on the
+                records supplied.
               </p>
               <p class="source-links">
-                <a href="workspace.html#portfolio">Inspect model results</a> ·
+                <a href="pilot.html">Open the pilot intake</a> ·
                 <a
-                  href="https://github.com/rongsenzhang/second-fit-repair-lab/blob/main/model/learning.mjs"
-                  >Read the fitting code</a
+                  href="https://github.com/rongsenzhang/second-fit-repair-lab/blob/main/docs/pilot-fields.md"
+                  >Pilot field definitions</a
                 >
               </p>
             </article>
@@ -350,7 +501,7 @@
     <footer class="site-footer">
       <a class="brand" href="index.html"
         >Second Fit<span class="brand-period">.</span></a
-      ><span>Synthetic research demonstrator</span
+      ><span>Public evidence edition</span
       ><a href="workspace.html">Decision workspace</a>
     </footer>
   </body>

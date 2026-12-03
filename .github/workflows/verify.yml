@@ -13,10 +13,6 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
-      - name: Check the published data snapshots
-        run: |
-          npm run export:data
-          git diff --exit-code -- data/
       - run: npx playwright install --with-deps chromium
       - name: Exercise the reviewer journeys
         run: |

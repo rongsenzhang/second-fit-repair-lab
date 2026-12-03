@@ -1,0 +1,385 @@
+.carbon-main {
+  max-width: 1140px;
+  margin-bottom: 4rem;
+}
+.carbon-intro {
+  padding-block: clamp(2.3rem, 4.8vw, 4.6rem) 2.1rem;
+  display: grid;
+  grid-template-columns: 1.14fr 1fr;
+  gap: 0.7rem 2.8rem;
+  align-items: end;
+}
+.carbon-intro .kicker {
+  grid-column: 1/-1;
+}
+.carbon-intro h1 {
+  font-size: clamp(3.15rem, 6.4vw, 6rem);
+  font-weight: 580;
+  line-height: 0.93;
+  letter-spacing: -0.057em;
+}
+.carbon-intro h1 em {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  color: var(--blue);
+}
+.carbon-intro > p:last-child {
+  font-size: 1.16rem;
+  color: var(--muted);
+  max-width: 45ch;
+  line-height: 1.55;
+}
+.study-board {
+  padding: clamp(1.1rem, 3.2vw, 2.75rem);
+  border: 1px solid #cbd0db;
+  border-radius: 20px;
+  background: white;
+}
+.study-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.9rem;
+}
+.study-head h2,
+.freight-section h2,
+.pilot-section h2 {
+  font-size: clamp(1.8rem, 3.2vw, 3rem);
+  font-weight: 590;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+}
+.evidence-tag,
+.result-label {
+  font-weight: 700;
+  font-size: 0.93rem;
+  color: #373f76;
+}
+.evidence-tag {
+  margin-bottom: 0.4rem;
+}
+.source-button {
+  font-weight: 620;
+  border: 1px solid #bdc2d8;
+  border-radius: 2rem;
+  padding: 0.55rem 1rem;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+.source-button:hover {
+  background: var(--light-blue);
+}
+.study-config,
+.freight-fields {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 1.6rem 0 1.2rem;
+}
+.study-config label,
+.freight-fields label {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.99rem;
+  font-weight: 600;
+}
+.study-config select,
+.freight-fields input {
+  border: 1px solid #aeb6c3;
+  border-radius: 8px;
+  width: 100%;
+  min-height: 46px;
+  padding: 0.55rem 0.75rem;
+  background: #fff;
+  color: #111724;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+.study-config select {
+  padding-right: 1.8rem;
+  appearance: none;
+  background: #fff
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='12'%3E%3Cpath d='m3 4 5 5 5-5' fill='none' stroke='%233a4263' stroke-width='1.6'/%3E%3C/svg%3E")
+    no-repeat right 0.54rem center;
+}
+.study-result {
+  background: #eaeefa;
+  border-radius: 14px;
+  padding: clamp(1rem, 2vw, 1.55rem);
+  border-left: 4px solid #343bb9;
+}
+.result-number {
+  font-weight: 500;
+  line-height: 1.15;
+  margin: 0.3rem 0 0.35rem;
+  color: var(--deep);
+}
+.result-number strong {
+  font-size: clamp(2.7rem, 5.4vw, 4.5rem);
+  font-weight: 600;
+  letter-spacing: -0.057em;
+  font-variant-numeric: tabular-nums;
+}
+.result-number span {
+  font-size: clamp(1.1rem, 2.3vw, 1.7rem);
+}
+.study-equation,
+.equation-line {
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  font-size: 1.06rem;
+}
+.study-result p:last-child {
+  margin-top: 0.45rem;
+  color: #404b61;
+}
+.bar-title {
+  font-size: 1.35rem;
+  margin: 1.5rem 0 0.35rem;
+}
+.chart-caption {
+  color: var(--muted);
+  font-size: 1rem;
+}
+.route-bars {
+  display: grid;
+  gap: 0.48rem;
+  margin: 1rem 0;
+}
+.route-row {
+  display: grid;
+  grid-template-columns: minmax(11rem, 1fr) minmax(4rem, 2fr) minmax(3rem, auto);
+  align-items: center;
+  gap: 0.8rem;
+}
+.route-row strong {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.bar-track {
+  height: 0.72rem;
+  background: #f0f1ed;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.bar-track i {
+  height: 100%;
+  display: block;
+  background: #a2a9b8;
+}
+.route-row[data-relation="alternative"] .bar-track i {
+  background: #47702e;
+}
+.route-row[data-relation="baseline"] .bar-track i {
+  background: var(--blue);
+}
+.study-details {
+  border-top: 1px solid var(--line);
+  padding-top: 0.85rem;
+  margin-top: 1rem;
+}
+.study-details summary {
+  color: var(--blue);
+  font-weight: 650;
+  cursor: pointer;
+}
+.study-details p {
+  margin: 0.7rem 0;
+  max-width: 66ch;
+}
+.carbon-stages {
+  border-collapse: collapse;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+  margin: 0.85rem 0;
+}
+.carbon-stages th,
+.carbon-stages td {
+  padding: 0.45rem 0.55rem;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+}
+.carbon-stages th:first-child {
+  text-align: left;
+}
+.carbon-stages thead {
+  background: var(--mist);
+}
+.stage-scroller {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.stage-scroller:focus-visible {
+  outline: 2px solid var(--blue);
+}
+.boundary-grid,
+.freight-section {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.1rem, 3.3vw, 3.3rem);
+  margin: clamp(2.3rem, 4vw, 4rem) 0;
+}
+.boundary-grid article {
+  border-top: 3px solid #b7c1a4;
+  padding-top: 1.2rem;
+}
+.boundary-grid h2 {
+  font-size: 1.65rem;
+  margin: 0.5rem 0;
+}
+.boundary-grid p:not(.eyebrow),
+.freight-intro > p:not(.eyebrow),
+.pilot-section p:not(.eyebrow) {
+  color: var(--muted);
+  max-width: 63ch;
+  line-height: 1.65;
+  margin: 0.65rem 0;
+}
+.boundary-grid a,
+.freight-section a,
+.pilot-actions > a {
+  font-weight: 600;
+}
+.freight-section {
+  padding-top: 2rem;
+  border-block-start: 1px solid var(--line);
+  align-items: start;
+  grid-template-columns: 0.83fr 1.17fr;
+}
+.freight-section h2,
+.pilot-section h2 {
+  margin-top: 0.5rem;
+}
+.freight-form {
+  padding: clamp(1rem, 2vw, 1.6rem);
+  border-radius: 15px;
+  background: #eff3e7;
+}
+.freight-fields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0 0 0.9rem;
+}
+.equation-line {
+  color: #263b2b;
+  font-size: 1rem;
+  margin-bottom: 0.9rem;
+}
+#freight-result:not(:empty) {
+  margin-top: 0.9rem;
+  padding: 0.8rem;
+  background: white;
+  border-radius: 8px;
+}
+#freight-result strong {
+  font-size: 1.2rem;
+}
+.pilot-section {
+  padding: clamp(1.2rem, 3.2vw, 2.5rem);
+  border-radius: 18px;
+  background: #eef0fc;
+}
+.pilot-list {
+  padding: 0;
+  margin: 1rem 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+  list-style: none;
+}
+.pilot-list li {
+  border-top: 1px solid #aab5c8;
+  padding-top: 0.75rem;
+}
+.pilot-list strong,
+.pilot-list span {
+  display: block;
+}
+.pilot-list span {
+  margin-top: 0.35rem;
+}
+.pilot-actions {
+  display: flex;
+  gap: 0.8rem 1.2rem;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 1.35rem;
+}
+@media (max-width: 850px) {
+  .study-config {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .carbon-intro {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+  .carbon-intro > p:last-child {
+    max-width: 60ch;
+  }
+}
+@media (max-width: 660px) {
+  .carbon-intro {
+    padding-block: 2rem 1.3rem;
+  }
+  .carbon-intro > p:last-child {
+    font-size: 1.04rem;
+  }
+  .study-head {
+    align-items: start;
+    flex-direction: column;
+  }
+  .source-button {
+    border: 0;
+    padding: 0;
+    text-decoration: underline;
+  }
+  .study-config {
+    margin-top: 1.1rem;
+    gap: 0.7rem;
+  }
+  .study-config label {
+    font-size: 0.91rem;
+  }
+  .result-number strong {
+    font-size: 2.8rem;
+  }
+  .route-row {
+    grid-template-columns: minmax(7rem, 1.4fr) 1fr 2.9rem;
+    gap: 0.5rem;
+    font-size: 0.96rem;
+  }
+  .boundary-grid,
+  .freight-section,
+  .pilot-list {
+    grid-template-columns: 1fr;
+  }
+  .boundary-grid,
+  .freight-section {
+    gap: 1.3rem;
+  }
+  .carbon-stages td,
+  .carbon-stages th {
+    padding: 0.4rem;
+    font-size: 0.94rem;
+  }
+  .freight-section {
+    padding-top: 1.4rem;
+  }
+  .pilot-actions > a {
+    font-size: 0.97rem;
+  }
+}
+
+.study-head + noscript + .study-result {
+  margin-top: 1.35rem;
+}
+@media (max-width: 520px) {
+  .study-config {
+    grid-template-columns: 1fr;
+  }
+  .study-config label {
+    font-size: 1rem;
+  }
+  .study-config select {
+    width: 100%;
+  }
+}
